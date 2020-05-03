@@ -28,9 +28,7 @@ There is a noise-texture displayed in the background. Frame debugger revealed th
 
 **2020-05-03:**
 
-The image received is OK, but something goes wrong while copying it into RAM.
-
-![](https://user-images.githubusercontent.com/1338408/80915783-caf45180-8d54-11ea-978d-c1e503827006.png)
+Its actually an `LocalToLocal` transfer, which copies stuff from a frame buffer into a texture location. The current implementation of Play only assumes framebuffer 2 framebuffer transfers.
 
 ## Reading CLUT from framebuffer (DBZ Budokai Tenkaichi 2)
 

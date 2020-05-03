@@ -42,6 +42,8 @@ Problem is, the data written to the framebuffer never propagates back to Play's 
 
 I suspect we need a mechanism to write back the framebuffer to its bufPtr in Play's memory. But how and when are left to figure out. Maybe some `glReadPixels` magic?
 
+![](https://user-images.githubusercontent.com/1338408/80925096-70c3b280-8d8d-11ea-8c00-8aca49a6edce.png)
+
 ## Black-overlay (DBZ Budokai 1 story intro)
 
 There is a short scene in the DBZ Budokai intro (in-game, not the intro before the title screen), where all non-character models are rendered way to dark.
@@ -49,6 +51,8 @@ There is a short scene in the DBZ Budokai intro (in-game, not the intro before t
 The issue is that there is a black overlay being renderer over the scene, before rendering the character models. Judging by the frame debugger, Play! is - for all intents and purposes - rendering correctly. But its obviously not correct, so something is wrong.
 
 Since the black overlay has a huge Z value, I presume some kind of depth test failure. But the depth test in that case is set to always pass (hence its drawn on top).
+
+![](https://user-images.githubusercontent.com/1338408/80925095-6f928580-8d8d-11ea-8993-9f451c4f366f.png)
 
 # Other stuff
 

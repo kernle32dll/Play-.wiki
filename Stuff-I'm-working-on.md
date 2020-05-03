@@ -46,6 +46,14 @@ Lockup after tutorial battles.
 
 # Broad scope
 
+## Random slowdowns
+
+**Ring of Red (intro!), DBZ games, Final Fantasy X-2 (first battle)**
+
+There are some games, which seem to suffer especially from random slowdowns. It was suspected, that its a case of massive JIT block recompliation. If so, how can we lessen the effect?
+
+This topic needs more investigation, and I have no idea how to narrow down the root cause better.
+
 ## Path 3
 
 **Burnout 3, Lemmings, Suikoden 5, Final Fantasy X-2 (FMV)**

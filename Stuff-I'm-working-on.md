@@ -34,6 +34,22 @@ Problem is, the data written to the framebuffer never propagates back to Play's 
 
 I suspect we need a mechanism to write back the framebuffer to its bufPtr in Play's memory. But how and when are left to figure out. Maybe some `glReadPixels` magic?
 
+## Black-overlay (DBZ Budokai 1 story intro)
+
+There is a short scene in the DBZ Budokai intro (in-game, not the intro before the title screen), where all non-character models are rendered way to dark.
+
+The issue is that there is a black overlay being renderer over the scene, before rendering the character models. Judging by the frame debugger, Play! is - for all intents and purposes - rendering correctly. But its obviously not correct, so something is wrong.
+
+Since the black overlay has a huge Z value, I presume some kind of depth test failure. But the depth test in that case is set to always pass (hence its drawn on top).
+
+# Other stuff
+
+## Audio de-sync (DBZ Budokai 1)
+
+Might be a PAL-only issue (50 vs 60 hz), but the audio during any cinematic de-syncs pretty quickly.
+
+Its hard to tell by [literalmente-game's compat report](https://github.com/jpd002/Play-Compatibility/issues/660), but audio does seem to not de-sync for him. And he is testing the NTSC release.
+
 # Startup failures
 
 ## Burnout 3

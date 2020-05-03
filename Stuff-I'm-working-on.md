@@ -12,13 +12,27 @@ https://github.com/jpd002/Play-/pull/895
 
 https://github.com/jpd002/Play-/pull/897
 
+![](https://user-images.githubusercontent.com/1338408/80894736-115a9980-8cde-11ea-9eac-5131eda688f1.png)
+![](https://user-images.githubusercontent.com/1338408/80894769-7f06c580-8cde-11ea-9854-866d48e793a0.png)
+![](https://user-images.githubusercontent.com/1338408/80894819-00f6ee80-8cdf-11ea-8ba6-829e5c814ff5.png)
+
 ## Junk buffer 1 (Lego Star Wars)
 
 Strange, black overlay in the background. Debug mode reveals its using a PSMZ24 format for a pixel buffer. DBZ Budokai Tenkaichi 2 does, too - but with no visual impact (as opposed to Lego Star Wars).
 
+![](https://user-images.githubusercontent.com/1338408/80894770-8037f280-8cde-11ea-8c96-66b80a11f54d.png)
+
 ## Junk buffer 2 (DBZ Budokai 1)
 
 There is a noise-texture displayed in the background. Frame debugger revealed that the texture is filled with junk. The texture is filled via path 2 tho, so its definitely not expected.
+
+## Reading CLUT from framebuffer (DBZ Budokai Tenkaichi 2)
+
+This game does something nifty. It renders something to a framebuffer, and then uses that as a CLUT texture for rendering the character models.
+
+Problem is, the data written to the framebuffer never propagates back to Play's memory, and as such is unavailable when the CLUT information is required.
+
+I suspect we need a mechanism to write back the framebuffer to its bufPtr in Play's memory. But how and when are left to figure out. Maybe some `glReadPixels` magic?
 
 # Startup failures
 

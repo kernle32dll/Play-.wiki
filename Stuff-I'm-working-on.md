@@ -26,6 +26,12 @@ Strange, black overlay in the background. Debug mode reveals its using a PSMZ24 
 
 There is a noise-texture displayed in the background. Frame debugger revealed that the texture is filled with junk. The texture is filled via path 2 tho, so its definitely not expected.
 
+**2020-05-03:**
+
+The image received is OK, but something goes wrong while copying it into RAM.
+
+![](https://user-images.githubusercontent.com/1338408/80915783-caf45180-8d54-11ea-978d-c1e503827006.png)
+
 ## Reading CLUT from framebuffer (DBZ Budokai Tenkaichi 2)
 
 This game does something nifty. It renders something to a framebuffer, and then uses that as a CLUT texture for rendering the character models.

@@ -68,6 +68,8 @@ SPU interrupt issue. See DobieStation for fix.
 
 No clue yet.
 
+**FIXED:** Bad rip - does not start even on console.
+
 ## Star Wars The force unleashed
 
 Sends garbage Sif RPC, which trips asserts in debug mode. Without debug mode, it is stuck after the RPC. Correlation?

@@ -4,13 +4,13 @@
 
 **Full Metal Alchemist, Lego Star Wars, Suikoden, etc.**
 
-https://github.com/jpd002/Play-/pull/895
+**FIXED:** https://github.com/jpd002/Play-/pull/895
 
 ## Pixel offset madness
 
 **Lego Star Wars, Suikoden, Ring of Red, etc.**
 
-https://github.com/jpd002/Play-/pull/897
+**PARTIALLY FIXED:** https://github.com/jpd002/Play-/pull/897
 
 ![](https://user-images.githubusercontent.com/1338408/80894736-115a9980-8cde-11ea-9eac-5131eda688f1.png)
 ![](https://user-images.githubusercontent.com/1338408/80894769-7f06c580-8cde-11ea-9854-866d48e793a0.png)
@@ -24,7 +24,11 @@ Strange, black overlay in the background. Debug mode reveals its using a PSMZ24 
 
 ## Junk buffer 2 (DBZ Budokai 1)
 
+**FIXED:** https://github.com/jpd002/Play-/pull/898
+
 There is a noise-texture displayed in the background. Frame debugger revealed that the texture is filled with junk. The texture is filled via path 2 tho, so its definitely not expected.
+
+![](https://user-images.githubusercontent.com/1338408/80923126-d6aa3d00-8d81-11ea-8b5b-02232e57c04f.png)
 
 **2020-05-03:**
 

@@ -54,6 +54,9 @@ Since the black overlay has a huge Z value, I presume some kind of depth test fa
 
 ![](https://user-images.githubusercontent.com/1338408/80925095-6f928580-8d8d-11ea-8993-9f451c4f366f.png)
 
+**2020-05-04**: 
+bobert was able to narrow it down: https://github.com/jpd002/Play-/compare/f09c4d5...5ee061a
+
 # Other stuff
 
 ## Audio de-sync (DBZ Budokai 1)
@@ -100,6 +103,14 @@ With debug mode: Trips an assert due to a faulty VIF command (also trips several
 ## Gran Turismo 4 (PAL)
 
 Black screen after "SCEE presents". Still rendering 60 fps tho.
+
+**2020-05-03:**
+
+Not a crash, in fact the language selector and subsequent menus(?) do not render.
+
+ALL XYZF2 calls point to 0,0 - so nothing is ever actually drawn.
+
+Data is provided by path 2, and seems fine. Masking is fine, too.
 
 # Game crashes, etc.
 

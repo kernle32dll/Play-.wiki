@@ -62,11 +62,18 @@ Might be a PAL-only issue (50 vs 60 hz), but the audio during any cinematic de-s
 
 Its hard to tell by [literalmente-game's compat report](https://github.com/jpd002/Play-Compatibility/issues/660), but audio does seem to not de-sync for him. And he is testing the NTSC release.
 
+**2020-05-03:**
+
+Confirmed to be a PAL-only issue.
+
 # Startup failures
 
 ## Burnout 3
 
 SPU interrupt issue. See DobieStation for fix.
+
+**2020-05-03:**
+Zer0xFF made some progress with some thread hacking. Game now loads the intro cinematic, then hangs. Since there is no audio during the intro - SPU theory still holds. 
 
 ## Final Fantasy X
 
@@ -81,6 +88,16 @@ Sends garbage Sif RPC, which trips asserts in debug mode. Without debug mode, it
 ## Star Wars Racer Revenge
 
 Stuck after Lucas Arts logo. Did work (get into menu) at some time with Play.
+
+## God of war (PAL)
+
+Without debug mode: Reaches menu (with polygon explosions), but hard crashes Play! when trying to start a game.
+
+With debug mode: Trips an assert due to a faulty VIF command (also trips several Mc2 related asserts beforehand, too). Dobie does not moan (there is a die for invalid commands), so I presume there is some logic error in the VIF unpacking logic.
+
+## Gran Turismo 4 (PAL)
+
+Black screen after "SCEE presents". Still rendering 60 fps tho.
 
 # Game crashes, etc.
 

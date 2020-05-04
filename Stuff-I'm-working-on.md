@@ -93,6 +93,8 @@ Stuck after Lucas Arts logo. Did work (get into menu) at some time with Play.
 
 Without debug mode: Reaches menu (with polygon explosions), but hard crashes Play! when trying to start a game.
 
+![](https://user-images.githubusercontent.com/1338408/80962276-0bafa180-8e0d-11ea-95e6-b270fc58bcaf.png)
+
 With debug mode: Trips an assert due to a faulty VIF command (also trips several Mc2 related asserts beforehand, too). Dobie does not moan (there is a die for invalid commands), so I presume there is some logic error in the VIF unpacking logic.
 
 ## Gran Turismo 4 (PAL)

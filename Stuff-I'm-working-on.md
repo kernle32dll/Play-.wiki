@@ -73,6 +73,8 @@ Confirmed to be a PAL-only issue.
 
 ## Burnout 3
 
+**FIXED:** https://github.com/jpd002/Play-/compare/9d1d1e4...d96d578
+
 SPU interrupt issue. See DobieStation for fix.
 
 **2020-05-03:**
@@ -112,6 +114,36 @@ ALL XYZF2 calls point to 0,0 - so nothing is ever actually drawn.
 
 Data is provided by path 2, and seems fine. Masking is fine, too.
 
+**2020-05-16:** 
+
+Root cause is a VU issue. The menus not rendering was a regression, which pointed Jean in the right direction.
+
+It was fixed [with some clamping](https://github.com/jpd002/Play-/commit/05106f771f6b864bfa43c64d698992d894315c41), but Jean says its not the right fix (only treating the symptom, not the cause).
+
+## Mafia
+
+There seems to be some virtual file system magic going on.
+
+iop_ioman spamms `PreOpen: Error occured while trying to open file : cdrom0:\MAPS\SNOW.IMC;1 : File not found.`
+
+The file indeed does not exist. But there is a `MAPS.DAT` file on disc. Further indication in stdout:
+
+```
+MMMMM FreeMem: 23173944
+LSI_Init1()-----
+lsiOpen: cdrom0:\MAPS.DTA;1
+FMM_MAreaConstAlloc - g_pMAreaRBlocks_Begin: 0x20555040 - g_pMArea: 0x20555040
+RRRRR qwRBuffMaxUsedSize: 0KB
+lsiOpen - ret_error: -1
+Is this our CD?
+trying to read our CD... - ret: 1
+YES.
+Is this our CD?
+trying to read our CD... - ret: 1
+YES.
+(last 4 lines repeated over and over)
+```
+
 # Game crashes, etc.
 
 ## Final Fantasy X-2
@@ -139,3 +171,5 @@ Its a very complicated topic, and hard to get right. I wonder, how one could mak
 ## VU stuff
 
 Need to get my hands on a few games which are less forgiving here, and tinker around with the VUs.
+
+**2020-05-16:** Got myself God of War, it has a very obvious VU problem.

@@ -94,6 +94,16 @@ Sends garbage Sif RPC, which trips asserts in debug mode. Without debug mode, it
 
 Stuck after Lucas Arts logo. Did work (get into menu) at some time with Play.
 
+**2020-07-13:** Mashing X lets one skip the intro, and get into menu. Still no dice getting into an actual race.
+Also, everything is quite fragile. Selecting a different racer can crash the game.
+
+On the topic of hanging after Lucas Arts logo. The following is spammed into stdout on completion: 
+```
+PSXMpegInputBuffer::NoDataAvailable : End of mpeg stream reached!
+```
+
+Maybe worth taking a look into mpeg code.
+
 ## God of war (PAL)
 
 Without debug mode: Reaches menu (with polygon explosions), but hard crashes Play! when trying to start a game.

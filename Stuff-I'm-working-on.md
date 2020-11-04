@@ -8,7 +8,7 @@ Only UI is rendered. All 3D geometry is all-black. Frame-debugger revealed that 
 
 **Lego Star Wars, Suikoden, Ring of Red, etc.**
 
-**PARTIALLY FIXED:** https://github.com/jpd002/Play-/pull/897
+**PARTIALLY FIXED - pending merge:** https://github.com/jpd002/Play-/pull/897
 
 ![](https://user-images.githubusercontent.com/1338408/80894736-115a9980-8cde-11ea-9eac-5131eda688f1.png)
 ![](https://user-images.githubusercontent.com/1338408/80894769-7f06c580-8cde-11ea-9854-866d48e793a0.png)
@@ -89,6 +89,10 @@ Confirmed to be a PAL-only issue.
 ## Star Wars The force unleashed
 
 Sends garbage Sif RPC, which trips asserts in debug mode. Without debug mode, it is stuck after the RPC. Correlation?
+
+**2020-11-04:**
+
+Not actually a garbage RPC. The game tries to call a command, but the command buffer is not initialized (and never is). The game also seems to depend on the correct implementation of `sceSifInitCmd`- altho its unclear if this is the reason for the hanging loading screen. 
 
 ## Star Wars Racer Revenge
 

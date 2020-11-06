@@ -94,6 +94,10 @@ Sends garbage Sif RPC, which trips asserts in debug mode. Without debug mode, it
 
 Not actually a garbage RPC. The game tries to call a command, but the command buffer is not initialized (and never is). The game also seems to depend on the correct implementation of `sceSifInitCmd`- altho its unclear if this is the reason for the hanging loading screen. 
 
+**2020-11-06:**
+
+Implemented a hack for the uninitialized command buffer - no dice.
+
 ## Star Wars Racer Revenge
 
 Stuck after Lucas Arts logo. Did work (get into menu) at some time with Play.

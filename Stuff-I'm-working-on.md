@@ -47,43 +47,6 @@ bobert was able to narrow it down: https://github.com/jpd002/Play-/compare/f09c4
 
 # Other stuff
 
-## Mafia savegame saving failure
-
-Mafia hangs when trying to save a profile. It successfully creates `icon.sys`, but then hangs after opening `mafia.ico` for writing.
-
-**NOTE: This half-saved game crashes Mafia on a restart, as it has no code for handling broken saves!**
-
-```
-GetInfo(port = 0, slot = 0, wantType = 1, wantFreeSpace = 1, wantFormatted = 1, retBuffer = 0x0050D3C0);
-GetInfo(port = 0, slot = 0, wantType = 1, wantFreeSpace = 1, wantFormatted = 1, retBuffer = 0x0050D3C0);
-GetDir(port = 0, slot = 0, flags = 0, maxEntries = 99, tableAddress = 0x00551780, name = '/*');
-GetInfo(port = 0, slot = 0, wantType = 1, wantFreeSpace = 1, wantFormatted = 1, retBuffer = 0x0050D3C0);
-Open(port = 0, slot = 0, flags = 64, name = 'BASLUS-20671PHXRISQ');
-Open(port = 0, slot = 0, flags = 515, name = '/BASLUS-20671PHXRISQ/icon.sys');
-Write(handle = 0, nSize = 0x000003C4, bufferAddress = 0x005530A0, origin = 0x00000000);
-Close(handle = 0);
-Open(port = 0, slot = 0, flags = 515, name = 'BASLUS-20671PHXRISQ/mafia.ico');
-```
-
-Stdout reveals that some assert in a IOP module is tripped, which explains the hang.
-
-```
-Assert in "LSI_MCard.cpp" at line 1134
-(g_icon[g_icon_iter]) == FALSE
-```
-
-**2020-11-11**:
-
-Finally made some progress.
-
-Firstly, it does not lock up in an IOP module, but EE code. To be precise, it enters an infinite loop after after failing a check at `0x00493154`.
-
-The game checks for something at `0x4e4448` + some offset (basically array access, aka `g_icon[g_icon_iter]`) to be non `0`. From my debugging I deduced it fails when the offset is `0`, thus `0x4e4448` is the interesting memory location to inspect.
-
-I think to remember that there were games, which used different icons for the different save slots. That would explain the array access - basically implementing said thing.
-
-So, current thesis: The game fails to get these icons into memory (why ever), and then actually fails during saving as expected, as the icon is not there.
-
 ## Audio de-sync (DBZ Budokai 1)
 
 Might be a PAL-only issue (50 vs 60 hz), but the audio during any cinematic de-syncs pretty quickly.
@@ -97,6 +60,12 @@ Confirmed to be a PAL-only issue.
 ***
 
 # Startup failures
+
+## Enter the Matrix
+
+Locks up during opening logo cinematic. Mashing `start` lets one skip the cinematic (and some afterwards), but the final cinematic before the menu is not skipable.
+
+The actual reason for the cinematic to get stuck is the game waiting for the IPU_CTRL ECD (error code) register to be set. Which never happens. 
 
 ## Star Wars The force unleashed
 
@@ -166,6 +135,47 @@ Need to get my hands on a few games which are less forgiving here, and tinker ar
 
 # Done stuff
 
+## Mafia savegame saving failure
+
+Mafia hangs when trying to save a profile. It successfully creates `icon.sys`, but then hangs after opening `mafia.ico` for writing.
+
+**NOTE: This half-saved game crashes Mafia on a restart, as it has no code for handling broken saves!**
+
+```
+GetInfo(port = 0, slot = 0, wantType = 1, wantFreeSpace = 1, wantFormatted = 1, retBuffer = 0x0050D3C0);
+GetInfo(port = 0, slot = 0, wantType = 1, wantFreeSpace = 1, wantFormatted = 1, retBuffer = 0x0050D3C0);
+GetDir(port = 0, slot = 0, flags = 0, maxEntries = 99, tableAddress = 0x00551780, name = '/*');
+GetInfo(port = 0, slot = 0, wantType = 1, wantFreeSpace = 1, wantFormatted = 1, retBuffer = 0x0050D3C0);
+Open(port = 0, slot = 0, flags = 64, name = 'BASLUS-20671PHXRISQ');
+Open(port = 0, slot = 0, flags = 515, name = '/BASLUS-20671PHXRISQ/icon.sys');
+Write(handle = 0, nSize = 0x000003C4, bufferAddress = 0x005530A0, origin = 0x00000000);
+Close(handle = 0);
+Open(port = 0, slot = 0, flags = 515, name = 'BASLUS-20671PHXRISQ/mafia.ico');
+```
+
+Stdout reveals that some assert in a IOP module is tripped, which explains the hang.
+
+```
+Assert in "LSI_MCard.cpp" at line 1134
+(g_icon[g_icon_iter]) == FALSE
+```
+
+**2020-11-11**:
+
+Finally made some progress.
+
+Firstly, it does not lock up in an IOP module, but EE code. To be precise, it enters an infinite loop after after failing a check at `0x00493154`.
+
+The game checks for something at `0x4e4448` + some offset (basically array access, aka `g_icon[g_icon_iter]`) to be non `0`. From my debugging I deduced it fails when the offset is `0`, thus `0x4e4448` is the interesting memory location to inspect.
+
+I think to remember that there were games, which used different icons for the different save slots. That would explain the array access - basically implementing said thing.
+
+So, current thesis: The game fails to get these icons into memory (why ever), and then actually fails during saving as expected, as the icon is not there.
+
+**2020-11-11**: DONE via https://github.com/jpd002/Play-/pull/979
+
+The game tries to open the icon file as RW from disc - which fails. Naughty game!
+
 ## Mafia startup failure
 
 There seems to be some virtual file system magic going on.
@@ -191,6 +201,8 @@ YES.
 ```
 
 **2020-07-13:** Fixed, but not PR'd yet (see mafia issues at the top). The game expect a more specific error code when trying to open a file which does not exist. Otherwise it assumes a read error, and retries endlessly (see above).
+
+**2020-11-11:** DONE via https://github.com/jpd002/Play-/pull/976
 
 ## Missing AFAIL impl. in OpenGL
 

@@ -72,6 +72,18 @@ Assert in "LSI_MCard.cpp" at line 1134
 (g_icon[g_icon_iter]) == FALSE
 ```
 
+**2020-11-11**:
+
+Finally made some progress.
+
+Firstly, it does not lock up in an IOP module, but EE code. To be precise, it enters an infinite loop after after failing a check at `0x00493154`.
+
+The game checks for something at `0x4e4448` + some offset (basically array access, aka `g_icon[g_icon_iter]`) to be non `0`. From my debugging I deduced it fails when the offset is `0`, thus `0x4e4448` is the interesting memory location to inspect.
+
+I think to remember that there were games, which used different icons for the different save slots. That would explain the array access - basically implementing said thing.
+
+So, current thesis: The game fails to get these icons into memory (why ever), and then actually fails during saving as expected, as the icon is not there.
+
 ## Audio de-sync (DBZ Budokai 1)
 
 Might be a PAL-only issue (50 vs 60 hz), but the audio during any cinematic de-syncs pretty quickly.

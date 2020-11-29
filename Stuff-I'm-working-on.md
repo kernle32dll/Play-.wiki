@@ -121,7 +121,7 @@ Locks up during opening logo cinematic. Mashing `start` lets one skip the cinema
 
 The actual reason for the cinematic to get stuck is the game waiting for the IPU_CTRL ECD (error code) register to be set. Which never happens.
 
-*2020-11-29**: DONE via https://github.com/jpd002/Play-/pull/982
+**2020-11-29**: DONE via https://github.com/jpd002/Play-/pull/982
 
 The ECD was a false lead. What actually happens is that the game starts a DMA to the IPU with a QWC of 0. The behavior for 0 QWC is not intuitive (nor documented), and we got it wrong. When a "normal" (as in not "source chain") DMA transfer is executed, the console always transfers at least 1 QW - regardless of the content of the counter. As it decrements the counter afterwards, this actually causes the counter to underflow to `0xFFFF`, which causes the DMA to not stop. This game mitigates this by setting the QWC every frame.
 
@@ -135,8 +135,11 @@ Also, everything is quite fragile. Selecting a different racer can crash the gam
 On the topic of hanging after Lucas Arts logo. The following is spammed into stdout on completion: 
 ```
 PSXMpegInputBuffer::NoDataAvailable : End of mpeg stream reached!
+```
 
-*2020-11-29**: DONE - see `Enter the Matrix` above
+Maybe worth taking a look into mpeg code.
+
+**2020-11-29**: DONE - see `Enter the Matrix` above
 
 ## Mafia savegame saving failure
 

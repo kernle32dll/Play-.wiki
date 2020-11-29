@@ -1,5 +1,11 @@
 # Rendering junk
 
+## Sohn des Nichts by Neoscientists (Homebrew)
+
+Source: http://www.pouet.net/prod.php?which=18747
+
+Just renders a black screen. Later it renders a yellow-brownish box. I haven't looked deeply into it yet, but looking at the frame drump the draw list seemed fine.
+
 ## Mafia black screen
 
 Only UI is rendered. All 3D geometry is all-black. Frame-debugger revealed that ST values are all `0.0`. They are provided via path 1, so a VIF or VU issue is probable. I did see a few quirks in VIF code.
@@ -72,6 +78,21 @@ Not actually a garbage RPC. The game tries to call a command, but the command bu
 **2020-11-06:**
 
 Implemented a hack for the uninitialized command buffer - no dice.
+
+## Aura for Laura by SoopaDoopa (Homebrew)
+
+Source: http://www.pouet.net/prod.php?which=10435
+
+Exhibits multiple problems:
+
+1. Is dependent on correct CSR read behavior (hardware test revealed all w-only addresses are actually CSR)
+2. IOP padman is missing calls for `0x8000010B` (GetPortMax), `0x8000010C` (GetSlotMax) and `0x80000104` (InfoMode)
+3. Depends on the tentative SPU lib under `rom0:OSDSND`
+
+I was able to fix or stub these. Forever, the demo then finally hangs on a `WaitSema` call inside `SifBindRpc`. I have
+no clue yet, why its not getting signaled. I tried to nudge (hack) the thread handler a bit, but no luck.
+
+![](https://user-images.githubusercontent.com/12406705/48300206-92feac00-e4d9-11e8-8260-8a1a4a17594a.png)
 
 ## God of war (PAL)
 

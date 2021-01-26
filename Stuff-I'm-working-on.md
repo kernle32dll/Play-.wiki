@@ -67,6 +67,10 @@ Confirmed to be a PAL-only issue.
 
 # Startup failures
 
+## Project: Snowlind
+
+Segfault during start. It happens while it tries to change to the idle thread, but it seems to not exist.
+
 ## Star Wars The force unleashed
 
 Sends garbage Sif RPC, which trips asserts in debug mode. Without debug mode, it is stuck after the RPC. Correlation?

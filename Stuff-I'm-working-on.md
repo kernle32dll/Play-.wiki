@@ -63,6 +63,10 @@ Its hard to tell by [literalmente-game's compat report](https://github.com/jpd00
 
 Confirmed to be a PAL-only issue.
 
+**2021-03-27:**
+
+Pending re-testing, probably fixed, as the game runs in 50fps now.
+
 ***
 
 # Startup failures
@@ -70,6 +74,10 @@ Confirmed to be a PAL-only issue.
 ## Project: Snowlind
 
 Segfault during start. It happens while it tries to change to the idle thread, but it seems to not exist.
+
+**2021-03-27:**
+
+The game over-rides the ID for the emulators idle thread with junk. After implementing a hack to prevent that, the game starts up, and kinda goes in-game.
 
 ## Star Wars The force unleashed
 
@@ -98,6 +106,12 @@ no clue yet, why its not getting signaled. I tried to nudge (hack) the thread ha
 
 ![](https://user-images.githubusercontent.com/12406705/48300206-92feac00-e4d9-11e8-8260-8a1a4a17594a.png)
 
+**2021-03-27:**
+
+The `WaitSema` call was due to the demo waiting to register with the OSDSND rpc server. After stubbing or adding an extraced version from a bios, the demo actually starts.
+
+Rendering is broken on OpenGL, and kinda works on Vulkan.
+
 ## God of war (PAL)
 
 Without debug mode: Reaches menu (with polygon explosions), but hard crashes Play! when trying to start a game.
@@ -105,6 +119,10 @@ Without debug mode: Reaches menu (with polygon explosions), but hard crashes Pla
 ![](https://user-images.githubusercontent.com/1338408/80962276-0bafa180-8e0d-11ea-95e6-b270fc58bcaf.png)
 
 With debug mode: Trips an assert due to a faulty VIF command (also trips several Mc2 related asserts beforehand, too). Dobie does not moan (there is a die for invalid commands), so I presume there is some logic error in the VIF unpacking logic.
+
+**2021-03-27:**
+
+There was major progress on the game, I don't bother for the moment to work on this.
 
 # Game crashes, etc.
 

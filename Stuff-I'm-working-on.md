@@ -4,7 +4,7 @@
 
 Source: http://www.pouet.net/prod.php?which=18747
 
-Just renders a black screen. Later it renders a yellow-brownish box. I haven't looked deeply into it yet, but looking at the frame drump the draw list seemed fine.
+Just renders a black screen. Later it renders a yellow-brownish box. I haven't looked deeply into it yet, but looking at the frame dump the draw list seemed fine.
 
 ## Mafia black screen
 
@@ -36,6 +36,10 @@ I suspect we need a mechanism to write back the framebuffer to its bufPtr in Pla
 
 ![](https://user-images.githubusercontent.com/1338408/80925096-70c3b280-8d8d-11ea-8c00-8aca49a6edce.png)
 
+**2021-03-27:**
+
+Implemented a POC with `glReadPixels`, but its **very** slow, to the point of making the game unplayable.
+
 ## Black-overlay (DBZ Budokai 1 story intro)
 
 There is a short scene in the DBZ Budokai intro (in-game, not the intro before the title screen), where all non-character models are rendered way to dark.
@@ -52,20 +56,6 @@ bobert was able to narrow it down: https://github.com/jpd002/Play-/compare/f09c4
 ***
 
 # Other stuff
-
-## Audio de-sync (DBZ Budokai 1)
-
-Might be a PAL-only issue (50 vs 60 hz), but the audio during any cinematic de-syncs pretty quickly.
-
-Its hard to tell by [literalmente-game's compat report](https://github.com/jpd002/Play-Compatibility/issues/660), but audio does seem to not de-sync for him. And he is testing the NTSC release.
-
-**2020-05-03:**
-
-Confirmed to be a PAL-only issue.
-
-**2021-03-27:**
-
-Pending re-testing, probably fixed, as the game runs in 50fps now.
 
 ***
 
@@ -108,7 +98,7 @@ no clue yet, why its not getting signaled. I tried to nudge (hack) the thread ha
 
 **2021-03-27:**
 
-The `WaitSema` call was due to the demo waiting to register with the OSDSND rpc server. After stubbing or adding an extraced version from a bios, the demo actually starts.
+The `WaitSema` call was due to the demo waiting to register with the OSDSND rpc server. After stubbing or adding an extracted version from a bios, the demo actually starts.
 
 Rendering is broken on OpenGL, and kinda works on Vulkan.
 
@@ -157,6 +147,20 @@ Need to get my hands on a few games which are less forgiving here, and tinker ar
 ***
 
 # Done stuff
+
+## Audio de-sync (DBZ Budokai 1)
+
+Might be a PAL-only issue (50 vs 60 hz), but the audio during any cinematic de-syncs pretty quickly.
+
+Its hard to tell by [literalmente-game's compat report](https://github.com/jpd002/Play-Compatibility/issues/660), but audio does seem to not de-sync for him. And he is testing the NTSC release.
+
+**2020-05-03:**
+
+Confirmed to be a PAL-only issue.
+
+**2021-03-27:**
+
+Fixed, as PAL games now run correctly in 50fps.
 
 ## Enter the Matrix
 

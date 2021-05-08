@@ -1,4 +1,34 @@
+# Memory card issues
+
+## Resident Evil 4
+
+![Screenshot from 2021-05-08 23-42-40](https://user-images.githubusercontent.com/1338408/117554314-2a1b2f00-b057-11eb-84ac-b1ef341e2b31.png)
+
+Fails to save. Successfully opens the save game file for writing, but then calls an unknown method `0x1B` on `mcserv`.
+I have no clue at all, what this method is supposed to do.
+
+## Rez
+
+Stuck while creating initial save game.
+
+The game does create the save game file, and immediately checks afterwards if it was indeed created via `CMcServ::GetDir`, given the full path of the
+file just created (instead of just the dir) - which should be perfectly fine. The root issue is that the path matcher does not account for that.
+
+POC: https://github.com/kernle32dll/Play-/commit/73b251d679524f13d2b55723d6e5d02e5e2a38df
+
 # Rendering junk
+
+## Harvest Moon - Save the Homeland
+
+![Screenshot from 2021-05-08 23-34-58](https://user-images.githubusercontent.com/1338408/117554215-85005680-b056-11eb-9034-fb186deb8e97.png)
+
+Landscape renders correctly, but all characters are all black. On a side note, sound is horribly broken.
+
+I have a hunch what the problem is, but no clear idea whats causing it. Characters in the game are rendered with a black silouette for a artistic effect.
+Looking trough the draw kicks in the frame debugger, it can be seen that the characters are actually drawn correctly first, and then "over-drawn" with black.
+
+It looks like a depth issue, but the Z values of the geometry are correct, and the depth test is set up as one would expect. The values are way apart too,
+so its probably also not a simple rounding error. Could be related to the DBZ Budokai black overlay during the intro cinematic (see below).
 
 ## Sohn des Nichts by Neoscientists (Homebrew)
 
@@ -6,7 +36,10 @@ Source: http://www.pouet.net/prod.php?which=18747
 
 Just renders a black screen. Later it renders a yellow-brownish box. I haven't looked deeply into it yet, but looking at the frame dump the draw list seemed fine.
 
-## Mafia black screen
+## Mafia
+
+![Screenshot from 2021-05-08 23-48-14](https://user-images.githubusercontent.com/1338408/117554429-e2e16e00-b057-11eb-9d97-aa59a238180f.png)
+![Screenshot from 2021-05-08 23-48-00](https://user-images.githubusercontent.com/1338408/117554428-e2e16e00-b057-11eb-8256-6314786519b8.png)
 
 Only UI is rendered. All 3D geometry is all-black. Frame-debugger revealed that ST values are all `0.0`. They are provided via path 1, so a VIF or VU issue is probable. I did see a few quirks in VIF code.
 
@@ -55,10 +88,6 @@ bobert was able to narrow it down: https://github.com/jpd002/Play-/compare/f09c4
 
 ***
 
-# Other stuff
-
-***
-
 # Startup failures
 
 ## Project: Snowlind
@@ -70,6 +99,8 @@ Segfault during start. It happens while it tries to change to the idle thread, b
 The game over-rides the ID for the emulators idle thread with junk. After implementing a hack to prevent that, the game starts up, and kinda goes in-game.
 
 ## Star Wars The force unleashed
+
+![Screenshot from 2021-05-08 23-48-59](https://user-images.githubusercontent.com/1338408/117554450-0f958580-b058-11eb-89d5-2b879e0c249f.png)
 
 Sends garbage Sif RPC, which trips asserts in debug mode. Without debug mode, it is stuck after the RPC. Correlation?
 
@@ -101,18 +132,6 @@ no clue yet, why its not getting signaled. I tried to nudge (hack) the thread ha
 The `WaitSema` call was due to the demo waiting to register with the OSDSND rpc server. After stubbing or adding an extracted version from a bios, the demo actually starts.
 
 Rendering is broken on OpenGL, and kinda works on Vulkan.
-
-## God of war (PAL)
-
-Without debug mode: Reaches menu (with polygon explosions), but hard crashes Play! when trying to start a game.
-
-![](https://user-images.githubusercontent.com/1338408/80962276-0bafa180-8e0d-11ea-95e6-b270fc58bcaf.png)
-
-With debug mode: Trips an assert due to a faulty VIF command (also trips several Mc2 related asserts beforehand, too). Dobie does not moan (there is a die for invalid commands), so I presume there is some logic error in the VIF unpacking logic.
-
-**2021-03-27:**
-
-There was major progress on the game, I don't bother for the moment to work on this.
 
 # Game crashes, etc.
 
@@ -146,7 +165,30 @@ Need to get my hands on a few games which are less forgiving here, and tinker ar
 
 ***
 
+# Other
+
+# Sims Castaway: controller issues
+
+![Screenshot from 2021-05-08 23-52-20](https://user-images.githubusercontent.com/1338408/117554523-83d02900-b058-11eb-8598-9fae88dc3ff1.png)
+![Screenshot from 2021-05-08 23-52-43](https://user-images.githubusercontent.com/1338408/117554524-8468bf80-b058-11eb-88e5-81be8f82103c.png)
+
+The EU version goes into language selection, but does not accept any controller input. The US version gets stuck on prompting to connect a controller.
+
+***
+
 # Done stuff
+
+## God of war (PAL)
+
+Without debug mode: Reaches menu (with polygon explosions), but hard crashes Play! when trying to start a game.
+
+![](https://user-images.githubusercontent.com/1338408/80962276-0bafa180-8e0d-11ea-95e6-b270fc58bcaf.png)
+
+With debug mode: Trips an assert due to a faulty VIF command (also trips several Mc2 related asserts beforehand, too). Dobie does not moan (there is a die for invalid commands), so I presume there is some logic error in the VIF unpacking logic.
+
+**2021-03-27:**
+
+There was major progress on the game, I don't bother for the moment to work on this.
 
 ## Audio de-sync (DBZ Budokai 1)
 

@@ -1,11 +1,13 @@
 # Memory card issues
 
-## Resident Evil 4
+## Silent Hill 3
 
-![Screenshot from 2021-05-08 23-42-40](https://user-images.githubusercontent.com/1338408/117554314-2a1b2f00-b057-11eb-84ac-b1ef341e2b31.png)
+![Screenshot from 2021-05-10 23-04-36](https://user-images.githubusercontent.com/1338408/117725263-2fa67f80-b1e5-11eb-8fe9-345d8fa9f33d.png)
+![Screenshot from 2021-05-10 23-06-36](https://user-images.githubusercontent.com/1338408/117725264-303f1600-b1e5-11eb-9057-6ccddd4e8232.png)
 
-Fails to save. Successfully opens the save game file for writing, but then calls an unknown method `0x1B` on `mcserv`.
-I have no clue at all, what this method is supposed to do.
+Fails to properly save or load system data. Probably also in-game saving, but I did not check (game runs awful on my PC).
+
+Its probably worth a shot to check a valid savegame against what Play! writes, and see where they differ.
 
 ## Rez
 
@@ -177,6 +179,17 @@ The EU version goes into language selection, but does not accept any controller 
 ***
 
 # Done stuff
+
+## Resident Evil 4
+
+![Screenshot from 2021-05-08 23-42-40](https://user-images.githubusercontent.com/1338408/117554314-2a1b2f00-b057-11eb-84ac-b1ef341e2b31.png)
+
+Fails to save. Successfully opens the save game file for writing, but then calls an unknown method `0x1B` on `mcserv`.
+I have no clue at all, what this method is supposed to do.
+
+**2021-05-10**:
+
+Saving was fixed by https://github.com/jpd002/Play-/pull/1056, and loading them via https://github.com/jpd002/Play-/pull/1054. The latter took some time to figure out, but eventually I stumbled across [this page](http://lukasz.dk/mirror/cdvdmania/mcserv.html), which revealed the calls purpose.
 
 ## God of war (PAL)
 

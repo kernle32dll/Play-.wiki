@@ -9,6 +9,10 @@ Fails to properly save or load system data. Probably also in-game saving, but I 
 
 Its probably worth a shot to check a valid savegame against what Play! writes, and see where they differ.
 
+**2021-05-10:** 
+
+The game fails to write `icon.ico` and `icon.sys`. If these files are copied over from a PCSX2 memcard, the game can correctly load the system data. So - the actual system data save is correct, but the game stops writing savegame data to early.
+
 ## Rez
 
 Stuck while creating initial save game.

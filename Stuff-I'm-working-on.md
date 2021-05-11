@@ -96,6 +96,20 @@ bobert was able to narrow it down: https://github.com/jpd002/Play-/compare/f09c4
 
 # Startup failures
 
+## Harvest Moon - A Wonderful Life
+
+![Screenshot from 2021-05-11 09-55-57](https://user-images.githubusercontent.com/1338408/117779630-25b16a80-b23f-11eb-9390-b3a9fb4b7798.png)
+![Screenshot from 2021-05-11 09-43-00](https://user-images.githubusercontent.com/1338408/117779627-2518d400-b23f-11eb-840b-aa9cccbd4f92.png)
+
+Stuck on loading screen. Just before the logos, it complains about a missing controller. So might be related to Sims down below.
+
+## Sims Castaway: controller issues
+
+![Screenshot from 2021-05-08 23-52-20](https://user-images.githubusercontent.com/1338408/117554523-83d02900-b058-11eb-8598-9fae88dc3ff1.png)
+![Screenshot from 2021-05-08 23-52-43](https://user-images.githubusercontent.com/1338408/117554524-8468bf80-b058-11eb-88e5-81be8f82103c.png)
+
+The EU version goes into language selection, but does not accept any controller input. The US version gets stuck on prompting to connect a controller.
+
 ## Project: Snowlind
 
 Segfault during start. It happens while it tries to change to the idle thread, but it seems to not exist.
@@ -168,17 +182,6 @@ Its a very complicated topic, and hard to get right. I wonder, how one could mak
 Need to get my hands on a few games which are less forgiving here, and tinker around with the VUs.
 
 **2020-05-16:** Got myself God of War, it has a very obvious VU problem.
-
-***
-
-# Other
-
-# Sims Castaway: controller issues
-
-![Screenshot from 2021-05-08 23-52-20](https://user-images.githubusercontent.com/1338408/117554523-83d02900-b058-11eb-8598-9fae88dc3ff1.png)
-![Screenshot from 2021-05-08 23-52-43](https://user-images.githubusercontent.com/1338408/117554524-8468bf80-b058-11eb-88e5-81be8f82103c.png)
-
-The EU version goes into language selection, but does not accept any controller input. The US version gets stuck on prompting to connect a controller.
 
 ***
 

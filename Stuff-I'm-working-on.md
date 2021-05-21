@@ -13,14 +13,11 @@ Its probably worth a shot to check a valid savegame against what Play! writes, a
 
 The game fails to write `icon.ico` and `icon.sys`. If these files are copied over from a PCSX2 memcard, the game can correctly load the system data. So - the actual system data save is correct, but the game stops writing savegame data to early.
 
-## Rez
+## OPL
 
-Stuck while creating initial save game.
+Can't save settings to memory card. The app correctly detect the memory cards, and creates the OPL folder on the memory card. However, it does not save any file.
 
-The game does create the save game file, and immediately checks afterwards if it was indeed created via `CMcServ::GetDir`, given the full path of the
-file just created (instead of just the dir) - which should be perfectly fine. The root issue is that the path matcher does not account for that.
-
-POC: https://github.com/kernle32dll/Play-/commit/73b251d679524f13d2b55723d6e5d02e5e2a38df
+Looking at the source, it seems something is fishy in regards to `mcMkDir`.
 
 # Rendering junk
 
@@ -187,6 +184,19 @@ Need to get my hands on a few games which are less forgiving here, and tinker ar
 
 # Done stuff
 
+## Rez
+
+Stuck while creating initial save game.
+
+The game does create the save game file, and immediately checks afterwards if it was indeed created via `CMcServ::GetDir`, given the full path of the
+file just created (instead of just the dir) - which should be perfectly fine. The root issue is that the path matcher does not account for that.
+
+POC: https://github.com/kernle32dll/Play-/commit/73b251d679524f13d2b55723d6e5d02e5e2a38df
+
+**2021-05-21:**
+
+Jean made a proper fix: https://github.com/jpd002/Play-/commit/4753b942403bf8d639fd25f3dccf732d05e4aac5
+
 ## Resident Evil 4
 
 ![Screenshot from 2021-05-08 23-42-40](https://user-images.githubusercontent.com/1338408/117554314-2a1b2f00-b057-11eb-84ac-b1ef341e2b31.png)
@@ -196,7 +206,7 @@ I have no clue at all, what this method is supposed to do.
 
 **2021-05-10**:
 
-Saving was fixed by https://github.com/jpd002/Play-/pull/1056, and loading them via https://github.com/jpd002/Play-/pull/1054. The latter took some time to figure out, but eventually I stumbled across [this page](http://lukasz.dk/mirror/cdvdmania/mcserv.html), which revealed the calls purpose.
+Saving was fixed by https://github.com/jpd002/Play-/pull/1056, and loading them via https://github.com/jpd002/Play-/pull/1054. The former took some time to figure out, but eventually I stumbled across [this page](http://lukasz.dk/mirror/cdvdmania/mcserv.html), which revealed the calls purpose.
 
 ## God of war (PAL)
 

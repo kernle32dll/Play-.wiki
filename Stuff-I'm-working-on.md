@@ -1,5 +1,32 @@
 # Memory card issues
 
+## Rainbox Six 3
+
+Stuck on detecting memory card. Might or might not be memory card related, as mcserv commands are executed
+
+## Xyanide - Resurrection
+
+Fails to save game on non-unix system, as memory card path contains invalid characters.
+
+## Shining Force EXA
+
+Stuck on loading savegame when a savegame exists.
+
+## Saint Seiya - The Sanctuary
+
+Fails to save and load, due to `ReadFile2Async` and `WriteFile2Async` not being hooked (LibMC2 problem).
+
+Also does some unknown DMA channel register writes (SIO2 in and out) :
+
+```
+Unknown DMA channel register write at 0x1F801540.
+Unknown DMA channel register write at 0x1F801544.
+Unknown DMA channel register write at 0x1F801548.
+Unknown DMA channel register write at 0x1F801550.
+Unknown DMA channel register write at 0x1F801554.
+Unknown DMA channel register write at 0x1F801558.
+```
+
 ## Silent Hill 3
 
 ![Screenshot from 2021-05-10 23-04-36](https://user-images.githubusercontent.com/1338408/117725263-2fa67f80-b1e5-11eb-8fe9-345d8fa9f33d.png)
@@ -92,6 +119,39 @@ bobert was able to narrow it down: https://github.com/jpd002/Play-/compare/f09c4
 ***
 
 # Startup failures
+
+## Darkwatch
+## Guitar Hero 3
+## Tomb Raider - Underworld
+## Tony Hawk's Underground
+
+Nothing, black screen.
+
+## Gungrave Overdose
+
+Black screen after logo cinematics.
+
+iop_cdvdfsv logs `Unknown stream command used.`
+
+## Juiced 2
+
+Stuck on loading screen.
+
+## Test Drive Unlimited
+
+Takes forever to load, then stuck.
+
+## V-Rally 3
+
+Segfaults the emulator - wow.
+
+## Onimusha 2
+
+Gets stuck after recap-cinematic.
+
+## Constantine
+
+Requires OpticalMediaDevice to implement GetDirectory.
 
 ## Harvest Moon - A Wonderful Life
 
